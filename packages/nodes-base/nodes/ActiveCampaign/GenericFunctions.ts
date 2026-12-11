@@ -98,10 +98,10 @@ export async function activeCampaignApiRequestAllItems(
 		responseData = await activeCampaignApiRequest.call(this, method, endpoint, body, query);
 
 		if (dataKey === undefined) {
-			returnData.push.apply(returnData, responseData as IDataObject[]);
-			if (returnData !== undefined) {
-				itemsReceived += returnData.length;
-			}
+			// Without a data key the list property is unknown. Keep each raw page
+			// and move forward by the page size.
+			returnData.push(responseData as IDataObject);
+			itemsReceived += query.limit as number;
 		} else {
 			returnData.push.apply(returnData, responseData[dataKey] as IDataObject[]);
 			if (responseData[dataKey] !== undefined) {
